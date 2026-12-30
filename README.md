@@ -153,6 +153,7 @@ GPL-3.0 - see [LICENSE](LICENSE).
 This build embeds a custom Payload Manager 0.6.7 built with SDK dfcd88c (FW 14.42):
 
 - 12 colour themes + toggle (BLACK default; WHITE removed from cycle)
+- IP / FW 14.42 status bar (top-right)
 - Dark autoload overlay with white text on all themes
 - Sidebar sliding hover line, card hover rings
 - MENU_VERSION 0.6.7
