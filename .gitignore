@@ -28,3 +28,4 @@ __pycache__/
 # Generated embedded autoload payload
 include/embedded_autoload.h
 include/embedded_autoload.c
+.github/workflows/build.yml
