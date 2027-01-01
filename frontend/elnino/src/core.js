@@ -1,3 +1,18 @@
+function update_progress(prefix, msg) {
+  const el = document.getElementById('jb-progress');
+  if (!el) return;
+  const cur = parseFloat(el.style.width) || 0;
+  let pct = cur;
+  if (prefix === '[-]') { el.classList.add('err'); return; }
+  if (/Detected PS5 firmware/.test(msg)) pct = Math.max(pct, 8);
+  else if (/^\\u2713 /.test(msg)) pct = Math.min(90, pct + 7);
+  else if (/FontRanges|fontranges/.test(msg)) pct = Math.max(pct, 45);
+  else if (/\[time\]/.test(msg)) pct = Math.max(pct, 60);
+  else if (/Jailbreak complete/.test(msg)) pct = 100;
+  else if (/pid = /.test(msg)) pct = Math.max(pct, 70);
+  if (pct > cur) el.style.width = pct + '%';
+}
+
 //#region Logger
 const logger = {
   init() {
@@ -27,6 +42,7 @@ const logger = {
       }
       this.console.scrollTop = this.console.scrollHeight;
     }
+    try { update_progress(prefix, String(msg)); } catch (ignore_progress) {}
 
     if (typeof beacon === 'function') {
       try {

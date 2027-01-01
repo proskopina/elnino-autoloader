@@ -284,4 +284,13 @@ function show_success() {
 }
 //#endregion
 
-main().catch((error) => logger.error((error && error.stack) || error));
+const startBtn = document.getElementById('start-jb');
+if (startBtn) {
+  startBtn.addEventListener('click', () => {
+    startBtn.disabled = true;
+    startBtn.style.display = 'none';
+    main().catch((error) => logger.error((error && error.stack) || error));
+  }, { once: true });
+} else {
+  main().catch((error) => logger.error((error && error.stack) || error));
+}
